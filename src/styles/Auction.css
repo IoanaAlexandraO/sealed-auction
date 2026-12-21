@@ -1,0 +1,341 @@
+/* Ecran de conectare */
+.connect-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+}
+
+.connect-card {
+    background: white;
+    border-radius: 20px;
+    padding: 48px 40px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    color: #1a202c;
+}
+
+.connect-card h1 {
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+.subtitle {
+    color: #718096;
+    margin-bottom: 32px;
+}
+
+/* Aplicația */
+.app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    color: #1a202c;
+}
+
+.account-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 16px 24px;
+    margin-bottom: 24px;
+}
+
+.account-bar h1 {
+    font-size: 22px;
+    margin-right: auto;
+}
+
+.account-bar code {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.account-info {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.balance {
+    font-weight: 700;
+}
+
+.max-cost,
+.time-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.max-cost input {
+    width: 80px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+}
+
+.max-cost input.invalid {
+    border-color: #fc8181;
+    background: #fff5f5;
+}
+
+.bar-button {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+
+.account-bar .error-box {
+    flex-basis: 100%;
+    margin-top: 0;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel,
+.auction-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.panel h2 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.section-title {
+    font-size: 18px;
+    margin: 28px 0 12px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.panel input,
+.bid-form input {
+    width: 100%;
+    font-size: 14px;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    color: #1a202c;
+    background: white;
+}
+
+.panel input:focus,
+.bid-form input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.hint {
+    font-size: 13px;
+    color: #718096;
+}
+
+/* Licitații */
+.auction-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+}
+
+.auction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.auction-header h3 {
+    font-size: 18px;
+    word-break: break-word;
+}
+
+.phase-badge {
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 2px 10px;
+    color: white;
+    white-space: nowrap;
+}
+
+.phase-commit { background: #3182ce; }
+.phase-reveal { background: #dd6b20; }
+.phase-ended { background: #718096; }
+
+.auction-facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 12px;
+    font-size: 14px;
+}
+
+.auction-facts dt {
+    color: #718096;
+}
+
+.auction-facts code,
+.event-feed code,
+.my-bid code {
+    background: #edf2f7;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.countdown {
+    color: #667eea;
+    font-weight: 600;
+}
+
+.auction-actions {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bid-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.my-bid {
+    font-size: 14px;
+    background: #f7fafc;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.secondary-button {
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.secondary-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.auction-address,
+.footer {
+    margin-top: 12px;
+    font-size: 11px;
+    color: #a0aec0;
+    word-break: break-all;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 32px;
+}
+
+/* Tranzacții */
+.info-box {
+    margin-top: 12px;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    background: #ebf8ff;
+    border: 1px solid #90cdf4;
+    color: #2c5282;
+    word-break: break-word;
+}
+
+.tx-gas {
+    list-style: none;
+    margin-top: 6px;
+    font-size: 13px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 12px;
+}
+
+/* Jurnal de evenimente */
+.event-feed ol {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.event-feed li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.event-meta {
+    font-size: 11px;
+    color: #a0aec0;
+}
+
+.event-name {
+    font-weight: 700;
+    color: #764ba2;
+}
+
+.reward-hint {
+    color: #764ba2;
+    font-weight: 600;
+}
