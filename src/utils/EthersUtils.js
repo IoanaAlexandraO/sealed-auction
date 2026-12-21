@@ -166,6 +166,7 @@ const ERROR_MESSAGES = {
     SellerCannotBid: () => "Vânzătorul nu poate licita la propria licitație.",
     AlreadyCommitted: () => "Ai trimis deja o ofertă la această licitație.",
     NoDeposit: () => "Garanția trebuie să fie mai mare decât 0.",
+    InvalidCommitment: () => "Hash-ul ofertei nu poate fi zero.",
     NotCommitted: () => "Nu ai trimis nicio ofertă în faza de commit.",
     AlreadyRevealed: () => "Ți-ai dezvăluit deja oferta.",
     InvalidReveal: () => "Suma sau secretul nu se potrivesc cu oferta sigilată.",

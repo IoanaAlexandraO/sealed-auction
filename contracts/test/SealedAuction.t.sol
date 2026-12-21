@@ -149,6 +149,22 @@ contract SealedAuctionTest is Test {
         auction.commitBid(bytes32(uint256(1)));
     }
 
+    /// Un hash zero ar lăsa participantul neînregistrat: ar putea trimite din nou
+    /// și prima garanție s-ar pierde.
+    function test_CommitRevertsWithZeroCommitment() public {
+        vm.prank(alice);
+        vm.expectRevert(SealedAuction.InvalidCommitment.selector);
+        auction.commitBid{value: 1 ether}(bytes32(0));
+
+        assertEq(auction.bidderCount(), 0);
+        assertEq(auction.contractBalance(), 0);
+
+        // Poate licita apoi normal, cu un hash valid.
+        _commit(alice, 1 ether, ALICE_SECRET, 1 ether);
+        assertEq(auction.bidderCount(), 1);
+        assertEq(auction.deposits(alice), 1 ether);
+    }
+
     function test_CommitRevertsTwice() public {
         _commit(alice, 1 ether, ALICE_SECRET, 1 ether);
         vm.prank(alice);

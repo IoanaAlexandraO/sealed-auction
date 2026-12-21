@@ -53,6 +53,7 @@ contract SealedAuction {
     error SellerCannotBid();
     error AlreadyCommitted();
     error NoDeposit();
+    error InvalidCommitment();
     error NotCommitted();
     error AlreadyRevealed();
     error InvalidReveal();
@@ -96,8 +97,10 @@ contract SealedAuction {
 
     // ---------------------------------------------------------------- commit
 
-    /// Trimite hash-ul ofertei și garanția (msg.value).
+    /// Trimite hash-ul ofertei și garanția (msg.value). Hash-ul zero e refuzat:
+    /// în `commitments`, zero înseamnă că participantul nu a trimis nicio ofertă.
     function commitBid(bytes32 commitment) external payable onlyBefore(commitEnd) notSeller {
+        if (commitment == bytes32(0)) revert InvalidCommitment();
         if (commitments[msg.sender] != bytes32(0)) revert AlreadyCommitted();
         if (msg.value == 0) revert NoDeposit();
 
